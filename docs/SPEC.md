@@ -1,164 +1,73 @@
-> **About this spec:** I drafted this with AI help (Claude) before writing any code, then reviewed it and followed it step by step. Each step maps to a commit. Changes I make along the way are recorded here, and my decisions and problems are in `NOTES.md`.
+# Pokédex: build spec
+
+Before writing any code, I drafted this plan with AI help (Claude) and reviewed it myself. Then I worked through it one step at a time:
+build the step → check it against "Done when" → commit → move on.
+My decisions, problems and ideas for later are logged in [`NOTES.md`](../NOTES.md).
 
 ## Progress
-- [ ] Step 0: Clean up and plan
-- [ ] Step 1: Types
-- [ ] Step 2: List of first 20
-- [ ] Step 3: Loading and error states
-- [ ] Step 4: Pagination
-- [ ] Step 5: Detail view
-- [ ] Step 6: Search
-- [ ] Step 7: Accessibility
-- [ ] Step 8: README
-- [ ] Step 9: Pushed to GitHub and link sent
-
-# Pokédex: build spec (do it in this order)
-
-Work in `~/Desktop/prep/pokedex`. Run it with `npm run dev`.
-After each step: check the "Done when" boxes, then **commit** with the suggested message.
-Never move on with a broken step. If you get stuck, write down WHY in NOTES.md (it's interview gold).
-
-The rules from the brief: React + TypeScript, a public GitHub repo, commit as you go, and be able to explain every line.
+- [ ] 0. Clean up the starter
+- [ ] 1. Types
+- [ ] 2. List of the first 20
+- [ ] 3. Loading and error states
+- [ ] 4. Pagination
+- [ ] 5. Detail view
+- [ ] 6. Search
+- [ ] 7. Accessibility
+- [ ] 8. README
 
 ---
 
-## Step 0: Clean up and plan (10 min)
-- Delete the Vite starter content: the counter, logos, and the starter CSS you don't need.
-- `App.tsx` shows just a heading: "Pokédex".
-- Create a `src/components/` folder.
-- Create `NOTES.md` in the repo root. Keep a log there: decisions, problems, and what you'd do next.
+## 0. Clean up the starter
+Remove the Vite demo content (counter, logos, unused CSS). `App.tsx` shows just a "Pokédex" heading. Create `src/components/`.
 
-**Done when:** the page shows only "Pokédex", with no console errors.
-**Commit:** `Clean up Vite starter`
+**Done when:** the page shows only the heading, with no console errors.
 
----
+## 1. Types
+Look at the real JSON from the list endpoint and the single-Pokémon endpoint. Write TypeScript types in `src/types.ts` for only the fields the app uses (list response, list item, and Pokémon details: id, name, height, weight, sprites, types, stats).
 
-## Step 1: Types first (10 min)
-- Create `src/types.ts`.
-- Open these in the browser and **look at the JSON yourself**:
-  - `https://pokeapi.co/api/v2/pokemon?limit=20&offset=0`
-  - `https://pokeapi.co/api/v2/pokemon/pikachu`
-- Write TypeScript types for ONLY the fields you need:
-  - the list response (count, next, previous, results)
-  - one list item
-  - the Pokémon details (id, name, height, weight, sprites, types, stats)
+**Done when:** the types compile and match the real responses.
 
-**Done when:** the types file compiles and matches what you saw in the JSON.
-**Commit:** `Add API types`
+## 2. List of the first 20
+- `PokemonList`: fetches the first page and shows a grid of cards.
+- `PokemonCard`: takes one Pokémon as a typed prop, and shows its name and picture.
+- The list endpoint doesn't include pictures, so pick an approach for getting them and record it in NOTES.md.
 
----
+**Done when:** 20 cards, each with a name and a picture.
 
-## Step 2: The list of the first 20 (main step)
-- Component: `PokemonList`
-  - Fetches the first page when it first appears.
-  - Shows a grid of cards.
-- Component: `PokemonCard`
-  - Receives ONE Pokémon as a prop (typed).
-  - Shows the **name** and the **picture**.
-- ⚠️ The list endpoint gives no picture. Work out how to get one (read the brief's "Things worth knowing" section).
-  Write in NOTES.md which approach you chose and why.
+## 3. Loading and error states
+Show a loading state while fetching, and a friendly error with a retry option if the request fails.
 
-**Done when:** 20 cards, each with a name and a picture, all showing.
-**Commit:** `Show first 20 Pokémon with pictures`
+**Done when:** all three states (loading, error and loaded) have been seen working. Test the error by going offline or using a bad URL.
 
----
+## 4. Pagination
+Previous/Next (or Load more). Disable the buttons at the ends, and show the current position.
 
-## Step 3: Loading and error states
-- While the list is loading, show a loading message (or a spinner).
-- If the request fails, show a friendly error message, ideally with a **Try again** button.
-- Test the error: turn your wifi off, or break the URL on purpose, then put it back.
+**Done when:** you can page forward and back, and the buttons disable correctly.
 
-**Done when:** you've SEEN all three states: loading, error, and loaded.
-**Commit:** `Add loading and error states to list`
+## 5. Detail view
+`PokemonDetail`: name, number (e.g. #025), a larger picture, type(s), height in metres, weight in kg, and base stats. It has its own loading and error state. Back returns to the same list page.
+
+**Done when:** Pikachu shows 0.4 m and 6.0 kg, and Back keeps the page.
+
+## 6. Search
+`SearchBar`: a labelled form. A name goes straight to that Pokémon's detail. Handle case and extra spaces. Unknown names show a friendly message. An empty search does nothing.
+
+**Done when:** `Pikachu`, ` pikachu ` and `PIKACHU` all work, and `pikachoo` shows a friendly message.
+
+## 7. Accessibility
+Meaningful `alt` text, keyboard-operable cards (real buttons or links), labelled inputs, visible focus.
+
+**Done when:** the whole app is usable without a mouse.
+
+## 8. README
+What it does, how to install and run it, the tech used, key decisions, and what I'd do next.
 
 ---
 
-## Step 4: Pagination
-- Add **Previous** and **Next** buttons (or **Load more**; pick one and say why in NOTES.md).
-- Previous is disabled on the first page. Next is disabled on the last page.
-- Show where you are, e.g. "Page 2" or "21–40 of 1302".
-
-**Done when:** you can go forward and back, and the buttons disable at the ends.
-**Commit:** `Add pagination`
-
----
-
-## Step 5: Detail view
-- Component: `PokemonDetail`
-- Clicking a card opens the detail (a separate view or a panel, your choice).
-- Shows:
-  - the name and the **number** (e.g. #025)
-  - a bigger picture
-  - the type(s), e.g. Electric
-  - **height in metres** and **weight in kg** (read the units note in the brief carefully: Pikachu = 0.4 m, 6.0 kg)
-  - base stats (HP, Attack, Defense, Sp. Atk, Sp. Def, Speed)
-- It has its own loading and error state.
-- A **Back** button returns you to the list, **on the same page you were on**.
-
-**Done when:** Pikachu shows exactly 0.4 m and 6.0 kg, and Back keeps your page.
-**Commit:** `Add Pokémon detail view`
-
----
-
-## Step 6: Search
-- Component: `SearchBar`, a form with a **label**, a text input and a Search button.
-- Searching for a name goes straight to that Pokémon's detail.
-- Make it work for `Pikachu`, ` pikachu ` (with spaces) and `PIKACHU`.
-- If it doesn't exist (e.g. `pikachoo`), show a friendly message, not a crash or a blank screen.
-- Empty search: do nothing (or show a hint).
-
-**Done when:** all 3 spellings work, and `pikachoo` shows a friendly message.
-**Commit:** `Add search by name`
-
----
-
-## Step 7: Accessibility check (15 min). Invuse cares about this (WCAG).
-- Every image has a sensible `alt`.
-- Cards can be opened with the **keyboard** (Tab, then Enter). Use real `<button>`s or links, not clickable `<div>`s.
-- The search input has a `<label>`.
-- There's a visible focus outline.
-
-**Done when:** you can use the whole app with no mouse.
-**Commit:** `Accessibility fixes`
-
----
-
-## Step 8: README (must have)
-Replace the Vite README with:
-- What the app does (1–2 lines)
-- How to install and run it (`npm install`, `npm run dev`)
-- Tech used
-- Decisions you made (copy them from NOTES.md)
-- **What you'd do next** (copy them from NOTES.md)
-
-**Commit:** `Write README`
-
----
-
-## Step 9: Push to GitHub (do this EARLY, e.g. after Step 2, then push after every step)
-- Create a **public** repo on GitHub called `pokedex`. Don't open a PR against theirs.
-- Push. Check that the repo page shows your commits.
-- **Email the link to Lisa before 1pm Wednesday.**
-
----
-
-## Nice to have (only once the must-haves are done)
-Pick 1–2 at most:
-- Stat bars instead of plain numbers
-- Caching (don't fetch the same Pokémon twice)
+## Nice to have (after the must-haves)
+- Stat bars
+- Caching (don't refetch the same Pokémon)
 - Filter by type
-- Looks good on a phone
-- Deploy it (Vercel or Netlify) and add the live link to the README
-- A couple of tests
-
----
-
-## Before the interview: can you explain these? (They WILL ask)
-- Why did you split it into these components?
-- Where does the state live, and why there?
-- How do you get the pictures for the list? What are the trade-offs?
-- How do loading and error work in your code?
-- How does the unit conversion work?
-- What happens if I search with capital letters or spaces?
-- What would you do next, and what would you change with more time?
-- If you used AI for any part, which part, and how did you check it?
+- Mobile layout
+- Deploy (Vercel or Netlify)
+- Tests
