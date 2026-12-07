@@ -8,7 +8,7 @@ export default function PokemonList() {
     const [pokemon, setPokemon] = useState<Pokemon[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
-    // Bumping this number re-runs the effect, which is how "Try again" refetches
+    // Bumps this number so the effects reruns upon user clicking `Try again` 
     const [attempt, setAttempt] = useState(0)
 
     useEffect(() => {
@@ -46,7 +46,7 @@ export default function PokemonList() {
                 setPokemon(details)
             } catch (err) {
                 console.error(err)
-                // Friendly message for the user; the real error stays in the console
+                // Friendly message for the user(triggers the effects)
                 setError("Couldn't load Pokémon. Check your connection and try again.")
             } finally {
                 setLoading(false)
@@ -56,6 +56,7 @@ export default function PokemonList() {
         fetchPokemon()
     }, [attempt])
 
+    //role plays an important role in accessibilty (blind users)
     if (loading) {
         return (
             <div className="status" role="status">
