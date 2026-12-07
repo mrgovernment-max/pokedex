@@ -5,8 +5,8 @@ build the step → check it against "Done when" → commit → move on.
 My decisions, problems and ideas for later are logged in [`NOTES.md`](../NOTES.md).
 
 ## Progress
-- [x]. Clean up the starter
-- [ ] 1. Types
+- [x] 0. Clean up the starter
+- [x] 1. Types
 - [ ] 2. List of the first 20
 - [ ] 3. Loading and error states
 - [ ] 4. Pagination

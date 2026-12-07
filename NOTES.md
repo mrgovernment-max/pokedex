@@ -1,12 +1,9 @@
 # Notes
-
-A running log while building. Newest entries at the bottom.
+A running log while building. Newest entries at the bottom of each section.
 
 ## Decisions
-<!-- What I chose and why. e.g. "Pagination: chose X because Y" -->
 
 ## Problems & fixes
-<!-- What broke, how I found it, how I fixed it -->
+- Types (Step 1): got stuck on the nested JSON (types, stats, sprites). Generated the types with Claude Code, then checked each one against the real API response.
 
 ## What I'd do next
-<!-- Ideas and improvements I didn't get to -->
