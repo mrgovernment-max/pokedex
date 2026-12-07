@@ -5,14 +5,20 @@ type PokemonCardProps = {
 }
 
 export default function PokemonCard({ pokemon }: PokemonCardProps) {
-    return (
-        <div>
-            <h3>#{pokemon.id} {pokemon.name}</h3>
+    
+    //padStart works on strings that's why the id goes through String() first.
+    const number = '#' + String(pokemon.id).padStart(3, '0')
 
+    return (
+        <article className="card">
             <img
+                className="card-img"
                 src={pokemon.sprites.other['official-artwork'].front_default || undefined}
                 alt={pokemon.name}
+                loading="lazy"
             />
-        </div>
+            <p className="card-number">{number}</p>
+            <h3 className="card-name">{pokemon.name}</h3>
+        </article>
     )
 }

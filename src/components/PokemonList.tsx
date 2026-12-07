@@ -7,9 +7,16 @@ export default function PokemonList() {
     // Initialise the pokemon state to use the defined Pokemon structure
     const [pokemon, setPokemon] = useState<Pokemon[]>([])
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+    // Bumping this number re-runs the effect, which is how "Try again" refetches
+    const [attempt, setAttempt] = useState(0)
 
     useEffect(() => {
         async function fetchPokemon() {
+            // Reset before every fetch, so a retry starts clean
+            setLoading(true)
+            setError(null)
+
             try {
                 // First fetch: the list (names + urls only)
                 const res = await fetch(
@@ -37,23 +44,45 @@ export default function PokemonList() {
                 )
 
                 setPokemon(details)
-            } catch (error) {
-                console.error(error)
+            } catch (err) {
+                console.error(err)
+                // Friendly message for the user; the real error stays in the console
+                setError("Couldn't load Pokémon. Check your connection and try again.")
             } finally {
                 setLoading(false)
             }
         }
 
         fetchPokemon()
-    }, [])
+    }, [attempt])
+
+    if (loading) {
+        return (
+            <div className="status" role="status">
+                <div className="spinner" aria-hidden="true"></div>
+                <p>Loading Pokémon…</p>
+            </div>
+        )
+    }
+
+    if (error) {
+        return (
+            <div className="status status-error" role="alert">
+                <p>{error}</p>
+                <button className="btn" onClick={() => setAttempt(attempt + 1)}>
+                    Try again
+                </button>
+            </div>
+        )
+    }
 
     return (
-        <>
-            {loading && <p className="loader">loading</p>}
-
+        <ul className="grid">
             {pokemon.map((p) => (
-                <PokemonCard key={p.name} pokemon={p} />
+                <li key={p.name}>
+                    <PokemonCard pokemon={p} />
+                </li>
             ))}
-        </>
+        </ul>
     )
 }
