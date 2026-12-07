@@ -1,33 +1,59 @@
-import { useEffect,useState } from "react"
+import { useEffect, useState } from 'react'
 import PokemonCard from './PokemonCard'
-//import the defined data structure
-import type { NamedResource ,PokemonListResponse } from '../types'
+// import the defined data structure
+import type { Pokemon, PokemonListResponse } from '../types'
 
+export default function PokemonList() {
+    // Initialise the pokemon state to use the defined Pokemon structure
+    const [pokemon, setPokemon] = useState<Pokemon[]>([])
+    const [loading, setLoading] = useState(true)
 
-export default  function PokemonList(){
-    //Initialise the pokemon state to use the defined structure (name, url) or an empty array
-    const [pokemon, setPokemon] = useState<NamedResource[]>([])
+    useEffect(() => {
+        async function fetchPokemon() {
+            try {
+                // First fetch: the list (names + urls only)
+                const res = await fetch(
+                    'https://pokeapi.co/api/v2/pokemon?limit=20&offset=0'
+                )
 
-  useEffect(() => {
+                if (!res.ok) {
+                    throw new Error('Failed to fetch Pokemon list')
+                }
 
-    async function fetchPokemon() {
-        const res = await fetch(
-            'https://pokeapi.co/api/v2/pokemon?limit=20&offset=0'
-        )
-       
-        //declare to typescript what kinda data we will be workig with from this api and what data type we expect it to be
-        const data: PokemonListResponse = await res.json()
+                const data: PokemonListResponse = await res.json()
 
-        setPokemon(data.results)
-    }
-    fetchPokemon()
+                // Second fetch: details for each Pokémon, all at the same time
+                const details = await Promise.all(
+                    data.results.map(async (p) => {
+                        const res = await fetch(p.url)
 
-}, [])
-   return (
-    <>
-        {pokemon.map((p) => (
-            <PokemonCard key={p.name} pokemon={p} />
-        ))}
-    </>
-)
+                        if (!res.ok) {
+                            throw new Error('Failed to fetch individual Pokemon')
+                        }
+
+                        const detail: Pokemon = await res.json()
+                        return detail
+                    })
+                )
+
+                setPokemon(details)
+            } catch (error) {
+                console.error(error)
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchPokemon()
+    }, [])
+
+    return (
+        <>
+            {loading && <p className="loader">loading</p>}
+
+            {pokemon.map((p) => (
+                <PokemonCard key={p.name} pokemon={p} />
+            ))}
+        </>
+    )
 }
