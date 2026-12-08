@@ -106,3 +106,42 @@ body {
   margin: 0;
   text-transform: capitalize;
 }
+
+/* ---------- Pagination ---------- */
+.pagination {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-info {
+  color: #57606a;
+  font-size: 0.95rem;
+}
+
+.nextbutton,
+.previousbutton {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #e3350d;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.nextbutton:hover:not(:disabled),
+.previousbutton:hover:not(:disabled) {
+  background: #c22c09;
+}
+
+.nextbutton:disabled,
+.previousbutton:disabled {
+  background: #d0d7de;
+  color: #8c959f;
+  cursor: not-allowed;
+}

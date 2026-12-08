@@ -55,4 +55,6 @@ export type Pokemon = {
   stats: PokemonStat[]
 }
 
+export type PaginationType = 'next' | 'previous'
+
 

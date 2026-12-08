@@ -8,8 +8,8 @@ My decisions, problems and ideas for later are logged in [`NOTES.md`](../NOTES.m
 - [x] 0. Clean up the starter
 - [x] 1. Types
 - [x] 2. List of the first 20
-- [ ] 3. Loading and error states
-- [ ] 4. Pagination
+- [x] 3. Loading and error states
+- [x] 4. Pagination
 - [ ] 5. Detail view
 - [ ] 6. Search
 - [ ] 7. Accessibility

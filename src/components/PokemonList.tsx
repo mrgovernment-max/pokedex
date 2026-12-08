@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react'
 import PokemonCard from './PokemonCard'
 // import the defined data structure
-import type { Pokemon, PokemonListResponse } from '../types'
+import type { Pokemon, PokemonListResponse,PaginationType } from '../types'
+
 
 export default function PokemonList() {
     // Initialise the pokemon state to use the defined Pokemon structure
+   
     const [pokemon, setPokemon] = useState<Pokemon[]>([])
     const [loading, setLoading] = useState(true)
+    const [offset, setOffset] = useState(0)
+    const [currentpage, setCurrentpage] = useState(1)
     const [error, setError] = useState<string | null>(null)
+    const [hasNext, setHasNext] = useState(false)
     // Bumps this number so the effects reruns upon user clicking `Try again` 
     const [attempt, setAttempt] = useState(0)
 
@@ -20,7 +25,7 @@ export default function PokemonList() {
             try {
                 // First fetch: the list (names + urls only)
                 const res = await fetch(
-                    'https://pokeapi.co/api/v2/pokemon?limit=20&offset=0'
+                    `https://pokeapi.co/api/v2/pokemon?limit=20&offset=${offset}`
                 )
 
                 if (!res.ok) {
@@ -28,6 +33,9 @@ export default function PokemonList() {
                 }
 
                 const data: PokemonListResponse = await res.json()
+
+                //check if the next is null (last run)
+                setHasNext(data.next !== null)
 
                 // Second fetch: details for each Pokémon, all at the same time
                 const details = await Promise.all(
@@ -54,8 +62,20 @@ export default function PokemonList() {
         }
 
         fetchPokemon()
-    }, [attempt])
+    
+        
+    }, [attempt,offset])
 
+ function handlePagination(paginationtype: PaginationType) {
+    if (paginationtype === 'next') {
+        setOffset((prev) => prev + 20)
+        setCurrentpage((prev)=>prev + 1)
+    } else {
+        setOffset((prev) => Math.max(0, prev - 20))
+        setCurrentpage((prev)=>prev - 1)
+        
+    }
+}
     //role plays an important role in accessibilty (blind users)
     if (loading) {
         return (
@@ -78,12 +98,21 @@ export default function PokemonList() {
     }
 
     return (
-        <ul className="grid">
+      <>
+      <div className='pagination'>
+
+     <button disabled={offset === 0} onClick={()=>handlePagination('previous')} className='previousbutton'>Previous</button>
+     <span className="page-info">Page {currentpage}</span>
+        <button disabled={!hasNext || loading} onClick={()=>handlePagination('next')} className='nextbutton'>Next</button>
+      
+      </div>
+       <ul className="grid">
             {pokemon.map((p) => (
                 <li key={p.name}>
                     <PokemonCard pokemon={p} />
                 </li>
             ))}
-        </ul>
+        </ul></>
+       
     )
 }
