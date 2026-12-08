@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import PokemonCard from './PokemonCard'
+import PokemonDetail from './PokemonDetail'
 // import the defined data structure
 import type { Pokemon, PokemonListResponse,PaginationType } from '../types'
 
@@ -8,6 +9,7 @@ export default function PokemonList() {
     // Initialise the pokemon state to use the defined Pokemon structure
    
     const [pokemon, setPokemon] = useState<Pokemon[]>([])
+    const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null)
     const [loading, setLoading] = useState(true)
     const [offset, setOffset] = useState(0)
     const [currentpage, setCurrentpage] = useState(1)
@@ -96,9 +98,22 @@ export default function PokemonList() {
             </div>
         )
     }
+    if (selectedPokemon) {
+        return (
+            <div className="detail-page">
+                <button className="back-button" onClick={() => setSelectedPokemon(null)}>
+                    ← Back to Pokémon
+                </button>
+
+                <PokemonDetail pokemon={selectedPokemon} />
+            </div>
+        )
+    }
 
     return (
+        
       <>
+
       <div className='pagination'>
 
      <button disabled={offset === 0} onClick={()=>handlePagination('previous')} className='previousbutton'>Previous</button>
@@ -109,10 +124,11 @@ export default function PokemonList() {
        <ul className="grid">
             {pokemon.map((p) => (
                 <li key={p.name}>
-                    <PokemonCard pokemon={p} />
+                    <PokemonCard pokemon={p} onSelect={setSelectedPokemon} />
                 </li>
             ))}
         </ul></>
        
     )
+ 
 }

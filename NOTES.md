@@ -5,8 +5,15 @@ A running log while building. Newest entries at the bottom of each section.
 Initially was making the pokemoncard component fetch the data itself
 This is inefficient ,, maybe okay for this project. 
 Changed it for PokemonList to fetch both the lists and Individual Pokemons and pass it on so the PokemonCard just renders it 
+
 -Loading and errors (Step 3): the list has three states: loading (spinner), error (friendly message + "Try again") and loaded.
--Pagination (Step 4): I was going to do "Load more", but went with Previous/Next. You can move both ways through the list, the page never holds more than 20 cards (so it doesn't get heavy), and keeping track of the current page will make "Back keeps the page" easier in Step 5. Next is disabled when the API's `next` is `null` (last page), and Previous when `offset` is 0.
+
+-Pagination (Step 4): I was going to do "Load more", but went with Previous/Next.
+You can move both ways through the list, the page never holds more than 20 cards (so it doesn't get heavy),
+and keeping track of the current page will make "Back keeps the page" easier in Step 5. Next is disabled when the API's `next` is `null` (last page), and Previous when `offset` is 0.
+
+-Detailed View `PokemonList`(Step 5) is whaat contains the state and passes the function to update it onto the chid (``PokemonCard)
+this helps to determine which pokemon was selected and `PokemonDetail` displays it (loading state will be implemeted later)
 
 ## Problems & fixes
 - Types (Step 1): got stuck on the nested JSON (types, stats, sprites). Generated the types with Claude Code, then checked each one against the real API response.

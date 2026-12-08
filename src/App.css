@@ -145,3 +145,160 @@ body {
   color: #8c959f;
   cursor: not-allowed;
 }
+
+.card-button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: 1px solid #e3350d;
+  border-radius: 8px;
+  background: #fff;
+  color: #e3350d;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.card-button:hover {
+  background: #e3350d;
+  color: #fff;
+}
+
+/* ---------- Detail view ---------- */
+.detail-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.back-button {
+  margin-bottom: 16px;
+  padding: 8px 4px;
+  border: none;
+  background: none;
+  color: #e3350d;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 32px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.detail-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f5f7;
+  border-radius: 12px;
+}
+
+.detail-picture img {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.detail-number {
+  margin: 0;
+  color: #57606a;
+}
+
+.detail-name {
+  margin: 4px 0 12px;
+  font-size: 2rem;
+  text-transform: capitalize;
+}
+
+.detail-types {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.type-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #1f2328;
+  color: #fff;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+.detail-measures {
+  display: flex;
+  gap: 32px;
+  margin: 0 0 20px;
+}
+
+.detail-measures dt {
+  font-size: 0.85rem;
+  color: #57606a;
+}
+
+.detail-measures dd {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.detail-subheading {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.detail-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 130px 40px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+
+.stat-name {
+  text-transform: capitalize;
+  color: #57606a;
+}
+
+.stat-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.stat-bar {
+  height: 8px;
+  background: #eaeef2;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-bar span {
+  display: block;
+  height: 100%;
+  background: #e3350d;
+}
+
+@media (max-width: 700px) {
+  .detail {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
