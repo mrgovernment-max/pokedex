@@ -58,3 +58,25 @@ export type Pokemon = {
 export type PaginationType = 'next' | 'previous'
 
 
+// Pokemon filter 
+
+export type PokemonFilterType =
+    | 'all'
+    | 'normal'
+    | 'fire'
+    | 'water'
+    | 'electric'
+    | 'grass'
+    | 'ice'
+    | 'fighting'
+    | 'poison'
+    | 'ground'
+    | 'flying'
+    | 'psychic'
+    | 'bug'
+    | 'rock'
+    | 'ghost'
+    | 'dragon'
+    | 'dark'
+    | 'steel'
+    | 'fairy'
