@@ -33,6 +33,7 @@ body {
     gap: 0;
   }
 
+
   .form,
   .filter {
     width: 100%;
@@ -426,16 +427,11 @@ body {
   }
 }
 
-.tip p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
+.tip  {
+  display: none;
 }
 
-.tip-icon {
-  flex-shrink: 0;
-  font-size: 1.5rem;
-}
+
 
 kbd {
   padding: 1px 6px;
