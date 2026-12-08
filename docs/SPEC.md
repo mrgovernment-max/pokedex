@@ -13,7 +13,7 @@ My decisions, problems and ideas for later are logged in [`NOTES.md`](../NOTES.m
 - [x] 5. Detail view
 - [x] 6. Search
 - [x] 7. Accessibility
-- [ ] 8. README
+- [x] 8. README
 
 ---
 

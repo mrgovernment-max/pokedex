@@ -23,5 +23,8 @@ it is then rendered ,, error and loading is also passed on from parent and set i
 ## Problems & fixes
 - Types (Step 1): got stuck on the nested JSON (types, stats, sprites). Generated the types with Claude Code, then checked each one against the real API response.
 - Step 2: my first version had each `PokemonCard` fetch its own details. That mixed data and display, and each card showed a blank id until its fetch finished. I moved all the fetching up into `PokemonList`, so the card is display-only.
+-searchbar had disappeard after a successful pokemon serach .. i had to move it from the initial conditional rendering to the main return block so it persists and ept the serachbar outside the condition so it remain visible
 
-## What I'd do next
+## What I'd do next (if i had time / if it was really needed)
+-allow the user to choose how many pokemons they want displayed on every page
+

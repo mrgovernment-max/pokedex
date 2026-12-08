@@ -1,32 +1,23 @@
-# React + TypeScript + Vite
+# Pokédex
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## 1. What does this project do?
+A Pokédex built with React and TypeScript using PokéAPI.
+Browse Pokémon 20 at a time, search by name, filter by type and open a detail view with stats.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## 2. How to install and run it
+```bash
+git clone https://github.com/mrgovernment-max/pokedex.git
+cd pokedex
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 3. Tech used
+- React
+- TypeScript
+
+## 4. Key decisions
+- The list fetches the details so the card only displays them.
+- Previous/Next pagination instead of Load more (to keep the layout organised, e.g. to avoid having 800+ Pokémon on the page).
+- Selected Pokémon lives in `PokemonList`, so Back keeps the page.
+- The filter only works on the current page.
