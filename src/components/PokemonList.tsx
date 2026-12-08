@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import PokemonCard from './PokemonCard'
 import PokemonDetail from './PokemonDetail'
+import SearchBar from './SearchBar'
 // import the defined data structure
 import type { Pokemon, PokemonListResponse,PaginationType } from '../types'
 
@@ -10,6 +11,8 @@ export default function PokemonList() {
    
     const [pokemon, setPokemon] = useState<Pokemon[]>([])
     const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null)
+    const [searchError, setSearchError] = useState<boolean>(false)
+    const [searchLoading, setSearchLoading] = useState(false)
     const [loading, setLoading] = useState(true)
     const [offset, setOffset] = useState(0)
     const [currentpage, setCurrentpage] = useState(1)
@@ -110,24 +113,46 @@ export default function PokemonList() {
         )
     }
 
+     
+
     return (
         
       <>
 
+      <SearchBar onSearch={setSelectedPokemon} onSearchError={setSearchError} onSearchLoading= {setSearchLoading} />
+
       <div className='pagination'>
 
-     <button disabled={offset === 0} onClick={()=>handlePagination('previous')} className='previousbutton'>Previous</button>
+     <button disabled={offset === 0 || searchLoading} onClick={()=>handlePagination('previous')} className='previousbutton'>Previous</button>
      <span className="page-info">Page {currentpage}</span>
-        <button disabled={!hasNext || loading} onClick={()=>handlePagination('next')} className='nextbutton'>Next</button>
+        <button disabled={!hasNext || loading || searchLoading}  onClick={()=>handlePagination('next')} className='nextbutton'>Next</button>
       
       </div>
-       <ul className="grid">
+
+      {searchError ? (
+    <div className="status status-error" role="alert">
+        <p>Pokémon not found. Check the spelling and try again.</p>
+        <button className="btn" onClick={() => setSearchError(false)}>
+            Refresh
+        </button>
+    </div>
+    
+) : (  searchLoading ? (
+    <div className="status" role="status">
+        <div className="spinner" aria-hidden="true"></div>
+        <p>Searching Pokémon…</p>
+    </div>
+) :
+      <ul className="grid">
             {pokemon.map((p) => (
                 <li key={p.name}>
                     <PokemonCard pokemon={p} onSelect={setSelectedPokemon} />
                 </li>
             ))}
-        </ul></>
+        </ul>
+)}
+
+      </>
        
     )
  

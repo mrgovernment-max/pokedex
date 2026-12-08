@@ -15,6 +15,11 @@ and keeping track of the current page will make "Back keeps the page" easier in 
 -Detailed View `PokemonList`(Step 5) is whaat contains the state and passes the function to update it onto the chid (``PokemonCard)
 this helps to determine which pokemon was selected and `PokemonDetail` displays it (loading state will be implemeted later)
 
+-Search (step 6) created a searchbar compponet .
+search is run and the pokemon searched is fetched
+the recived data is then passed on to the `selectedPokemon` by the setSelectedPokemon function recived from the parent..
+it is then rendered ,, error and loading is also passed on from parent and set in child to render properly
+
 ## Problems & fixes
 - Types (Step 1): got stuck on the nested JSON (types, stats, sprites). Generated the types with Claude Code, then checked each one against the real API response.
 - Step 2: my first version had each `PokemonCard` fetch its own details. That mixed data and display, and each card showed a blank id until its fetch finished. I moved all the fetching up into `PokemonList`, so the card is display-only.
